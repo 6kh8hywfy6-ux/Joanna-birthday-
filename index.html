@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Joanna</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe6f0 0%, #ffcbe0 100%);
+        font-family: 'Arial', sans-serif;
+        color: #5a3844;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        max-width: 600px;
+        z-index: 2;
+    }
+    .hidden {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 2s ease-in-out;
+    }
+    .visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    h1 {
+        font-size: 2.8em;
+        color: #d1497b;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    p {
+        font-size: 1.4em;
+        line-height: 1.6;
+        margin: 20px 0;
+        font-weight: 500;
+    }
+    .butterfly {
+        position: absolute;
+        font-size: 2.5em;
+        animation: float 6s ease-in-out infinite;
+        opacity: 0.7;
+        z-index: 1;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0); }
+        50% { transform: translateY(-20px) translateX(20px); }
+        100% { transform: translateY(0) translateX(0); }
+    }
+    .btn {
+        background-color: #d1497b;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.3em;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(209, 73, 123, 0.4);
+        transition: 0.3s;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    .btn:hover { background-color: #b03a63; }
+</style>
+</head>
+<body>
+
+<!-- Floating Butterflies -->
+<div class="butterfly" style="top: 15%; left: 10%;">🦋</div>
+<div class="butterfly" style="top: 75%; right: 15%; animation-delay: 2s;">🦋</div>
+<div class="butterfly" style="top: 40%; right: 25%; animation-delay: 4s;">✨</div>
+<div class="butterfly" style="top: 20%; right: 10%; animation-delay: 1s;">💖</div>
+
+<div class="container" id="content">
+    <button class="btn" id="startBtn">Tap to Open Your Surprise, Joanna 🎁</button>
+    
+    <div id="messageBox" style="display: none;">
+        <h1 class="hidden line">Happy Birthday, My Princess Joanna! 🎉</h1>
+        <p class="hidden line">To my beautiful love butterfly...</p>
+        <p class="hidden line">You are my entire world, my greatest love, and my biggest joy.</p>
+        <p class="hidden line">I promise to always support you, care for you, and love you endlessly.</p>
+        <p class="hidden line">May your day be as beautiful and magical as you are to me. ❤️</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('startBtn').addEventListener('click', function() {
+        this.style.display = 'none'; // Hide button
+        document.getElementById('messageBox').style.display = 'block'; // Show text area
+        
+        const lines = document.querySelectorAll('.line');
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                line.classList.add('visible');
+            }, index * 2500); // Har 2.5 second baad ek nayi line aayegi
+        });
+    });
+</script>
+</body>
+</html>
